@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dcd0bb">
+<title>NO/SAINT — A Study in Restraint</title>
+<link rel="preload" href="assets/NO-SAINT-Display.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#collection-panel" data-open="collection">Skip to collection</a>
+<header class="navigation" id="navigation">
+  <button class="menu-button" type="button" data-open="menu" aria-expanded="false" aria-controls="menu-panel"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button>
+  <a class="wordmark" href="#top" aria-label="NO/SAINT home">NO/SAINT</a>
+  <div class="nav-actions"><a class="pill collection-nav" href="#collection-panel" data-open="collection">Collection 001</a><button class="pill bag" type="button" data-open="bag" aria-expanded="false" aria-controls="bag-panel">Bag (0)</button></div>
+</header>
+<main id="top">
+<section class="hero-scroll" id="hero" aria-label="NO/SAINT Collection 001">
+<div class="hero-sticky">
+  <div class="artboard">
+    <!-- The supplied campaign render is the source of the actual artwork.
+         SVG compositing separates the animated headline from the photography.
+         No typography or controls are implemented as a clickable screenshot. -->
+    <svg class="campaign-art" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <image id="source-art" href="assets/campaign-reference.webp" width="1672" height="941"/>
+        <pattern id="paper-fill" patternUnits="userSpaceOnUse" width="560" height="440">
+          <svg width="280" height="220" viewBox="20 105 280 220"><use href="#source-art"/></svg>
+          <g transform="translate(560 0) scale(-1 1)"><svg width="280" height="220" viewBox="20 105 280 220"><use href="#source-art"/></svg></g>
+          <g transform="translate(0 440) scale(1 -1)"><svg width="280" height="220" viewBox="20 105 280 220"><use href="#source-art"/></svg></g>
+          <g transform="translate(560 440) scale(-1 -1)"><svg width="280" height="220" viewBox="20 105 280 220"><use href="#source-art"/></svg></g>
+        </pattern>
+        <!-- Source-to-source restoration only: the two strips below are sampled
+             from the same photograph immediately above/below the lettering. -->
+        <clipPath id="stone-zone">
+          <path d="M904 420 L1346 420 Q1343 455 1315 484 Q1272 522 1265 548 Q1245 582 1244 632 L1260 657 H904Z"/>
+        </clipPath>
+        <linearGradient id="upper-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="white"/><stop offset=".34" stop-color="white" stop-opacity=".7"/><stop offset=".65" stop-color="black"/>
+        </linearGradient>
+        <mask id="upper-strip" maskUnits="userSpaceOnUse" x="904" y="438" width="442" height="194" style="mask-type:luminance">
+          <rect x="904" y="438" width="442" height="194" fill="url(#upper-fade)"/>
+        </mask>
+        <mask id="no-cta" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941" style="mask-type:luminance">
+          <rect width="1672" height="941" fill="white"/><rect x="677" y="781" width="314" height="54" fill="black"/>
+        </mask>
+        <g id="word-no" class="display-type">
+          <text y="427"><tspan x="315">N</tspan><tspan x="534">O</tspan><tspan x="743">/</tspan></text>
+        </g>
+        <g id="word-saint" class="display-type">
+          <text y="628.5"><tspan x="474">S</tspan><tspan x="656">A</tspan><tspan x="928">I</tspan></text><text x="0" y="0" transform="translate(1005 628.5) scale(1.024 1)">N</text><text x="1229" y="628.5">T</text>
+        </g>
+        <!-- Cover the lettering and all rendered control labels in the source;
+             typography is redrawn as independently transformable SVG text. -->
+        <g id="old-type">
+          <use href="#word-no" fill="black" stroke="black" stroke-width="5" stroke-linejoin="round"/>
+          <use href="#word-saint" fill="black" stroke="black" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="30" y="29" width="111" height="38" rx="4"/>
+          <rect x="749" y="24" width="177" height="43" rx="4"/>
+          <rect x="1362" y="25" width="276" height="46" rx="22"/>
+          <rect x="62" y="608" width="208" height="81" rx="2"/>
+          <rect x="1495" y="791" width="121" height="91" rx="2"/>
+          <rect x="677" y="781" width="314" height="54"/>
+        </g>
+        <mask id="clean-art" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941" style="mask-type:luminance"><rect width="1672" height="941" fill="#fff"/><use href="#old-type"/></mask>
+        <clipPath id="model-silhouette" clipPathUnits="userSpaceOnUse">
+          <path d="M828 360 Q834 338 849 338 Q866 337 874 356 L875 366 Q880 369 876 382 Q871 395 863 402 L865 408 Q881 413 899 426 Q917 440 923 460 L937 512 Q941 535 930 555 L918 584 L915 589 Q912 666 903 720 L894 787 L880 863 L891 894 Q897 903 890 912 Q873 917 854 911 L838 911 Q830 907 831 895 L834 868 L817 902 Q809 913 793 916 L760 916 Q748 913 757 905 L774 885 Q770 871 774 851 L779 781 Q781 718 779 660 L774 596 Q766 588 759 570 L755 542 Q751 524 758 505 L775 452 Q784 427 805 416 L828 404 Q834 400 834 391 Q828 383 827 371 Z"/>
+        </clipPath>
+      </defs>
+      <!-- Only the occluded parts are reconstructed. All visible photography, texture, outline and thread are original pixels. -->
+      <rect width="1672" height="941" fill="url(#paper-fill)"/>
+      <g clip-path="url(#stone-zone)">
+        <use href="#source-art" transform="translate(0 1996.64) scale(1 -2.15)"/>
+        <g mask="url(#upper-strip)">
+          <use href="#source-art" transform="translate(0 1226.4) scale(1 -1.8)"/>
+        </g>
+      </g>
+      <!-- These two thin segments restore continuity only under the original solid type. -->
+      <path d="M620 291 C750 170 869 99 1036 88" fill="none" stroke="#3c3831" stroke-width="1.55"/>
+      <g fill="none" stroke="#968b7c" stroke-width="1.15" opacity=".8" class="display-type">
+        <text x="0" y="0" transform="translate(115 529) scale(.7 .74)">N</text>
+        <text x="0" y="0" transform="translate(268 529) scale(.68 .74)">O</text>
+        <text x="0" y="0" transform="translate(1240 529) scale(.7 .74)">I</text>
+        <text x="0" y="0" transform="translate(1280 529) scale(.55 .74)">N</text>
+        <text x="0" y="0" transform="translate(1403 529) scale(.85 .74)">T</text>
+      </g>
+      <use href="#source-art" mask="url(#clean-art)"/>
+      <g class="text-motion headline-top" id="headline-top" fill="#1c1b17"><use href="#word-no"/></g>
+      <g class="text-motion headline-bottom" id="headline-bottom" fill="#1c1b17"><use href="#word-saint"/></g>
+      <!-- Original, exact model is layered in front of the typography. -->
+      <g clip-path="url(#model-silhouette)" mask="url(#no-cta)"><use href="#source-art"/></g>
+    </svg>
+    <h1 class="sr-only">NO/SAINT</h1>
+    <div class="hero-caption"><p>Collection 001</p><p>A study in restraint</p><span></span></div>
+    <a class="explore" href="#collection-panel" data-open="collection"><span>Explore the collection</span><span class="arrow" aria-hidden="true">→</span></a>
+    <div class="hero-signature"><p>Est. 2024</p><p>London, UK</p><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 0V30M0 15H30M4 4L26 26M26 4L4 26" stroke="currentColor" stroke-width="1.45"/><path d="M15 2L17 13L28 15L17 17L15 28L13 17L2 15L13 13Z" fill="currentColor"/></svg></div>
+  </div>
+</div>
+</section>
+</main>
+<dialog id="menu-panel" class="drawer" aria-labelledby="menu-title">
+  <div class="drawer-head"><h2 id="menu-title">NO/SAINT</h2><button class="close" type="button" data-close aria-label="Close menu">×</button></div>
+  <nav aria-label="Collection navigation"><a href="#top">Home</a><a href="#collection-panel" data-open="collection">Collection 001</a></nav>
+</dialog>
+<dialog id="bag-panel" class="drawer bag-panel" aria-labelledby="bag-title">
+  <div class="drawer-head"><h2 id="bag-title">Your bag (0)</h2><button class="close" type="button" data-close aria-label="Close bag">×</button></div>
+  <p>Your bag is empty.</p><a class="drawer-cta" href="#collection-panel" data-open="collection">Explore the collection →</a>
+</dialog>
+<dialog id="collection-panel" class="drawer collection-panel" aria-labelledby="collection-title">
+  <div class="drawer-head"><h2 id="collection-title">Collection 001</h2><button class="close" type="button" data-close aria-label="Close collection">×</button></div>
+  <p class="collection-panel-subtitle">A study in restraint.</p>
+  <div class="collection-looks">
+    <article><img src="assets/tee.webp" alt="NO/SAINT tee campaign look" loading="lazy"><h3>The Tee</h3></article>
+    <article><img src="assets/hoodie.webp" alt="NO/SAINT hoodie campaign look" loading="lazy"><h3>The Hoodie</h3></article>
+    <article><img src="assets/cargo.webp" alt="NO/SAINT cargo campaign look" loading="lazy"><h3>The Cargo</h3></article>
+    <article><img src="assets/crewneck.webp" alt="NO/SAINT crewneck campaign look" loading="lazy"><h3>The Crewneck</h3></article>
+    <article><img src="assets/jacket.webp" alt="NO/SAINT jacket campaign look" loading="lazy"><h3>The Jacket</h3></article>
+  </div>
+</dialog>
+<noscript><style>.hero-scroll{height:100svh}.hero-sticky{position:relative}</style></noscript>
+</body>
+</html>

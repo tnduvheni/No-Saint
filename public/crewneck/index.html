@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6ded0">
+  <meta name="description" content="NO/SAINT — Studio Crewneck. Warm sand brushed fleece with boxy architectural fit and dense ribbed cuffs.">
+  <title>NO/SAINT — Studio Crewneck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-link" href="/" aria-label="Back to NO/SAINT">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg>
+      <span>NO/SAINT</span>
+    </a>
+    <span class="topbar-tag">04 · ONE OF FIVE</span>
+  </header>
+
+  <main>
+    <!-- ── SUNLIT SAND MONOCHROME HERO ── -->
+    <section class="hero" aria-label="Studio Crewneck">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Collection 001 · Piece 04</p>
+          <h1>Studio<br><em>Crewneck.</em></h1>
+          <p class="lead">
+            The warmer tone in the collection, cut on an architectural line.
+            Soft at the ribbed cuff, square at the shoulder — comfort that still holds its shape in a room.
+          </p>
+          <div class="hero-meta">
+            <strong>R 1 100</strong>
+            <span>Sand · Boxy · Unisex</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn-ink" href="#fit-guide">Explore the cut</a>
+            <a class="btn-ghost" href="#order">Select size</a>
+          </div>
+        </div>
+
+        <figure class="hero-frame">
+          <img src="assets/crewneck-look.webp" alt="Two models wearing the NO/SAINT Studio Crewneck in Sand with wide dark trousers">
+          <figcaption>Travertine series · Sand / Charcoal</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TACTILE CUFF MACRO + FIT/DRAPE SWITCHER ── -->
+    <section class="tactile" id="fit-guide" aria-label="Fabric and silhouette study">
+      <div class="wrap tactile-grid">
+        <figure class="macro-frame">
+          <img src="assets/crewneck-detail.webp" alt="Close-up of Sand brushed fleece and dense ribbed cuff construction">
+          <figcaption>
+            <span>DETAIL · 04</span>
+            <strong>Twin-needle ribbed cuff &amp; fold</strong>
+          </figcaption>
+        </figure>
+
+        <div class="fit-panel">
+          <p class="eyebrow">Silhouette Guide</p>
+          <h2>Softness with<br>structure.</h2>
+
+          <div class="fit-tabs" role="tablist" aria-label="How to wear the crewneck">
+            <button type="button" class="fit-tab is-active" role="tab" aria-selected="true" data-fit="0">Boxy</button>
+            <button type="button" class="fit-tab" role="tab" aria-selected="false" data-fit="1">Relaxed</button>
+            <button type="button" class="fit-tab" role="tab" aria-selected="false" data-fit="2">Layered</button>
+          </div>
+
+          <div class="fit-copy" aria-live="polite">
+            <h3 id="fit-title">True to size — straight architectural drop.</h3>
+            <p id="fit-desc">
+              Take your normal size for the intended cropped waist that sits cleanly over wide-leg trousers.
+              The shoulder seam drops slightly past natural bone while the dense cuff keeps the sleeve cleanly stacked.
+            </p>
+            <div class="fit-metrics" id="fit-metrics">
+              <div><span>Shoulder</span><strong>Dropped +3cm</strong></div>
+              <div><span>Hem</span><strong>Mid-hip straight</strong></div>
+              <div><span>Ribbing</span><strong>High-recovery cotton</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ORDER & SPECS BAND ── -->
+    <section class="order-band" id="order" aria-label="Specifications and sizing">
+      <div class="wrap order-grid">
+        <div>
+          <p class="eyebrow">Garment Sheet</p>
+          <dl class="specs">
+            <div><dt>Colourway</dt><dd>Warm Sand</dd></div>
+            <div><dt>Fabric</dt><dd>Brushed cotton fleece · matte handfeel</dd></div>
+            <div><dt>Cuffs</dt><dd>Dense twin-needle ribbed cuff &amp; collar</dd></div>
+            <div><dt>Fit</dt><dd>Boxy architectural cut · Unisex</dd></div>
+            <div><dt>Origin</dt><dd>Est. 2024 · London, UK</dd></div>
+          </dl>
+        </div>
+
+        <div class="order-card">
+          <div class="card-head">
+            <span>STUDIO CREWNECK</span>
+            <strong>R 1 100</strong>
+          </div>
+          <p class="card-sub">Sand · Boxy Fit · Unisex</p>
+
+          <p class="size-label">Choose size <span id="size-picked"></span></p>
+          <div class="size-row" role="group" aria-label="Crewneck sizes">
+            <button type="button" class="size-btn" data-size="XS" aria-pressed="false">XS</button>
+            <button type="button" class="size-btn" data-size="S" aria-pressed="false">S</button>
+            <button type="button" class="size-btn" data-size="M" aria-pressed="false">M</button>
+            <button type="button" class="size-btn" data-size="L" aria-pressed="false">L</button>
+            <button type="button" class="size-btn" data-size="XL" aria-pressed="false">XL</button>
+          </div>
+
+          <button type="button" class="bag-btn" id="bag-btn" disabled>Pick a size first</button>
+          <p class="card-note" id="card-note">Design prototype — no payment is processed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CROSS LINKS ── -->
+    <section class="cross-band" aria-label="More pieces">
+      <div class="wrap cross-grid">
+        <a href="/hoodie/" class="cross-card"><span class="eyebrow">Piece 02 →</span><strong>The Zip Hoodie</strong></a>
+        <a href="/jacket/" class="cross-card"><span class="eyebrow">Piece 05 →</span><strong>Bouclé Work Jacket</strong></a>
+        <a href="/man-purse/" class="cross-card"><span class="eyebrow">Object 01 →</span><strong>The Star Clutch</strong></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>NO/SAINT</span>
+      <span>Warm Sand · Studio Crewneck</span>
+    </div>
+  </footer>
+
+  <script src="js/page.js"></script>
+</body>
+</html>

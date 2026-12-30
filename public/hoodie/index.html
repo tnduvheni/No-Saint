@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0c">
+  <meta name="description" content="NO/SAINT — The Zip Hoodie. Heavyweight washed onyx fleece with brushed gunmetal zip.">
+  <title>NO/SAINT — The Zip Hoodie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-link" href="/" aria-label="Back to NO/SAINT">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg>
+      <span>NO/SAINT</span>
+    </a>
+    <span class="topbar-tag">02 · ONE OF FIVE</span>
+  </header>
+
+  <main>
+    <!-- ── ARCHITECTURAL HERO ── -->
+    <section class="hero" aria-label="The Zip Hoodie">
+      <img class="hero-img" src="assets/hoodie-look.webp" alt="Two models wearing the NO/SAINT Onyx Zip Hoodie with cream trousers">
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">Collection 001 · Piece 02</p>
+        <div class="hero-title-row">
+          <h1>The Zip<br><em>Hoodie.</em></h1>
+          <div class="hero-side">
+            <p class="hero-lead">A quieter kind of weight. One gunmetal zip decides how much of you the day gets to see.</p>
+            <div class="hero-price-row">
+              <strong>R 1 250</strong>
+              <span>Onyx · Relaxed · Unisex</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn-light" href="#zip-study">Pull the zip</a>
+              <a class="btn-line" href="#order">Select size</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SIGNATURE INTERACTION: ZIP SPLIT REVEAL (LOOK ↔ HARDWARE MACRO) ── -->
+    <section class="zip-section" id="zip-study" aria-label="Zip hardware comparison">
+      <div class="wrap">
+        <div class="zip-head">
+          <div>
+            <p class="eyebrow">Hardware Study</p>
+            <h2>Slide to close<br>the line.</h2>
+          </div>
+          <div class="zip-readout">
+            <span id="zip-mode">50% · Balanced</span>
+            <p>Drag across the piece to move from full silhouette into the brushed antique zip and fleece interior.</p>
+          </div>
+        </div>
+
+        <div class="zip-frame" id="zip-frame">
+          <img class="zip-base" src="assets/hoodie-look.webp" alt="Full relaxed silhouette of The Zip Hoodie in Onyx">
+          <img class="zip-macro" id="zip-macro" src="assets/hoodie-detail.webp" alt="Macro view of brushed gunmetal zip teeth and heavyweight washed Onyx fleece">
+          <div class="zip-divider" id="zip-divider" aria-hidden="true">
+            <span class="zip-pull" title="Drag to reveal macro">↕</span>
+          </div>
+          <input
+            type="range"
+            id="zip-range"
+            class="zip-range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Reveal zip hardware detail"
+          >
+          <span class="zip-label zip-label-left">Silhouette</span>
+          <span class="zip-label zip-label-right">Macro Zip</span>
+        </div>
+
+        <div class="zip-notes">
+          <button type="button" class="note-btn" data-val="12">
+            <span>01</span>
+            <strong>Worn open</strong>
+            <small>Falls like a light outer layer over bone cotton.</small>
+          </button>
+          <button type="button" class="note-btn is-active" data-val="50">
+            <span>02</span>
+            <strong>Half track</strong>
+            <small>Balances relaxed drape against the structured collar.</small>
+          </button>
+          <button type="button" class="note-btn" data-val="92">
+            <span>03</span>
+            <strong>Zipped up</strong>
+            <small>Locks the hood line into a clean matte-black block.</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SPECS & SIZE SELECTOR ── -->
+    <section class="order-band" id="order" aria-label="Specs and sizing">
+      <div class="wrap order-grid">
+        <div>
+          <p class="eyebrow">Specifications</p>
+          <h2>Built for weight,<br>finished quiet.</h2>
+          <dl class="specs">
+            <div><dt>Colourway</dt><dd>Washed Onyx</dd></div>
+            <div><dt>Fabric</dt><dd>Heavyweight brushed loopback fleece</dd></div>
+            <div><dt>Hardware</dt><dd>Brushed gunmetal metal zip &amp; pull</dd></div>
+            <div><dt>Fit</dt><dd>Relaxed shoulder, clean cropped waist</dd></div>
+            <div><dt>Hood</dt><dd>Double-layered tonal drawstring hood</dd></div>
+          </dl>
+        </div>
+
+        <div class="order-card">
+          <div class="card-top">
+            <span>THE ZIP HOODIE</span>
+            <strong>R 1 250</strong>
+          </div>
+          <p class="card-sub">Onyx · Relaxed Fit · Unisex</p>
+
+          <p class="size-title">Size <span id="size-picked"></span></p>
+          <div class="size-row" role="group" aria-label="Choose hoodie size">
+            <button type="button" class="size-btn" data-size="XS" aria-pressed="false">XS</button>
+            <button type="button" class="size-btn" data-size="S" aria-pressed="false">S</button>
+            <button type="button" class="size-btn" data-size="M" aria-pressed="false">M</button>
+            <button type="button" class="size-btn" data-size="L" aria-pressed="false">L</button>
+            <button type="button" class="size-btn" data-size="XL" aria-pressed="false">XL</button>
+          </div>
+
+          <button type="button" class="bag-btn" id="bag-btn" disabled>Pick a size first</button>
+          <p class="card-note" id="card-note">Design prototype — no payment is processed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CROSS LINKS ── -->
+    <section class="cross-band" aria-label="More NO/SAINT pieces">
+      <div class="wrap cross-grid">
+        <a href="/tee/" class="cross-card"><span class="eyebrow">Piece 01 →</span><strong>The Archive Tee</strong></a>
+        <a href="/cargo/" class="cross-card"><span class="eyebrow">Piece 03 →</span><strong>Wide Leg Sweatpants</strong></a>
+        <a href="/crewneck/" class="cross-card"><span class="eyebrow">Piece 04 →</span><strong>Studio Crewneck</strong></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>NO/SAINT</span>
+      <span>Onyx · The Zip Hoodie</span>
+    </div>
+  </footer>
+
+  <script src="js/page.js"></script>
+</body>
+</html>

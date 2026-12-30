@@ -1,0 +1,278 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; --ink: #080807; --paper: #e8e0d0; --muted: rgba(232,224,208,.55); --line: rgba(232,224,208,.18); }
+html { scroll-behavior: smooth; background: var(--ink); }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── outer scroll container: 300vh = 1vh resting + 1vh phase1 + 1vh phase2 ── */
+.scroll-scene {
+  height: 300vh;
+  position: relative;
+}
+
+/* ── stage: pins to viewport, background never leaves ── */
+.stage {
+  height: 100svh;
+  min-height: 620px;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  background: #080807;
+  isolation: isolate;
+}
+
+/* background image — locked, never animated */
+.campaign-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* tee cutout layer */
+.artboard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, calc(100svh * 1212 / 1297));
+  aspect-ratio: 1212 / 1297;
+  max-height: 100svh;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+.tee-slot {
+  position: absolute;
+  left: 28.14%;
+  top: 16.58%;
+  width: 48.68%;
+  height: 50.81%;
+  transform-origin: 50% 52%;
+  will-change: transform;
+  z-index: 2;
+}
+.shirt-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.shirt-layer.is-active { opacity: 1; }
+
+/* colorway toggle */
+.colorway-bar {
+  position: absolute;
+  z-index: 5;
+  top: clamp(20px, 3.5vh, 36px);
+  right: clamp(20px, 4vw, 56px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  background: rgba(8,8,7,.72);
+  backdrop-filter: blur(8px);
+}
+.swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.swatch-btn.is-active { color: var(--paper); border-color: rgba(232,224,208,.45); }
+.swatch-dot { width: 9px; height: 9px; border-radius: 999px; border: 1px solid rgba(232,224,208,.5); }
+.swatch-cream { background: #e8e0d0; }
+.swatch-black { background: #181817; }
+
+/* hero text — rises up and fades during first scroll phase */
+.scroll-copy {
+  position: absolute;
+  z-index: 6;
+  left: clamp(24px, 6vw, 92px);
+  bottom: clamp(34px, 7vh, 78px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  /* glass card — behind the text only */
+  padding: 18px 22px 16px;
+  border-radius: 4px;
+  background: rgba(8, 8, 7, 0.38);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(232, 224, 208, 0.12);
+}
+.eyebrow {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 9px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.copy-title {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(14px, 1.4vw, 20px);
+  letter-spacing: -.03em;
+  color: var(--paper);
+}
+.copy-subtitle {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.stage-index {
+  position: absolute;
+  z-index: 5;
+  right: clamp(22px, 4vw, 60px);
+  bottom: 38px;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: rgba(232,224,208,.5);
+  will-change: opacity;
+}
+
+/* ── details panel: lives inside the pinned stage, starts below viewport ──
+   JS translates it from translateY(100vh) → translateY(0) during the
+   second scroll phase, so it rises up over the same background image.    */
+.details-panel {
+  position: absolute;
+  inset-x: 0;
+  top: 0;
+  height: 100svh;      /* exact viewport height — no overflow clipping */
+  overflow-y: auto;    /* if content is taller than the viewport on small screens */
+  background: transparent;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 5vw, 72px);
+  transform: translateY(100vh);
+  will-change: transform;
+}
+
+.details-top { display: flex; justify-content: space-between; align-items: center; color: rgba(232,224,208,.45); }
+.details-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 8vw;
+  align-items: end;
+  padding: 12vh 0;
+  flex: 1;
+}
+.details-heading h1 {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(42px, 7vw, 110px);
+  line-height: .9;
+  letter-spacing: -.05em;
+  margin: 16px 0 0;
+  color: #fff;
+  text-shadow: 0 2px 32px rgba(0,0,0,0.55);
+}
+.details-heading h1 em {
+  font-style: italic;
+  font-weight: 300;
+}
+.details-heading .eyebrow { color: rgba(232,224,208,.45); }
+.details-copy { max-width: 420px; padding-bottom: 10px; }
+.intro {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(14px, 1.4vw, 18px);
+  line-height: 1.6;
+  color: rgba(232,224,208,.85);
+  text-shadow: 0 1px 18px rgba(0,0,0,0.5);
+  margin: 0 0 36px;
+}
+.specs { border-top: 1px solid rgba(232,224,208,.15); }
+.specs div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid rgba(232,224,208,.1); font-size: 11px; }
+.specs span {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(232,224,208,.4);
+}
+.specs strong { font-weight: 600; font-size: 11px; text-align: right; color: #fff; }
+.back-link {
+  display: inline-flex;
+  gap: 24px;
+  align-items: center;
+  margin-top: 30px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(232,224,208,.35);
+  text-decoration: none;
+  color: #fff;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.back-link span { font-size: 14px; }
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(232,224,208,.35);
+  border-top: 1px solid rgba(232,224,208,.1);
+  padding-top: 20px;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .stage { min-height: 560px; }
+  .artboard { width: 170vw; max-width: none; }
+  .scroll-copy { left: 16px; bottom: 20px; gap: 6px; padding: 14px 16px 12px; }
+  .copy-title { font-size: 13px; }
+  .stage-index { right: 20px; bottom: 30px; }
+  .details-panel { padding: 26px 22px 24px; }
+  .details-grid { grid-template-columns: 1fr; gap: 40px; padding: 10vh 0; }
+  .details-heading h1 { font-size: clamp(38px, 14vw, 72px); }
+  .details-copy { max-width: none; }
+  .intro { font-size: 13px; margin-bottom: 28px; }
+  footer { font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-copy, .tee-slot, .details-panel { will-change: auto; transition: none; }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.idea/
+.kilo/
+.backup/
+.DS_Store
+*.timestamp-*.mjs
+*.local

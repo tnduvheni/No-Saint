@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080807">
+  <meta name="description" content="NO/SAINT — The Archive Tee. A study in restraint.">
+  <title>NO/SAINT — The Archive Tee</title>
+  <style>
+    .site-back { position: fixed; top: clamp(16px,2.5vh,28px); left: clamp(20px,4vw,56px); z-index: 50; display: inline-flex; align-items: center; gap: 10px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 300; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: rgba(232,224,208,.6); text-decoration: none; transition: color .2s; }
+    .site-back:hover { color: #e8e0d0; }
+    .site-back svg { opacity: .6; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main>
+    <a class="site-back" href="/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg>
+      NO/SAINT
+    </a>
+
+    <!-- One scroll container — stage pins, details panel rises up over the same bg -->
+    <div class="scroll-scene" id="top" aria-label="The Archive Tee">
+
+      <div class="stage">
+        <!-- background: never moves -->
+        <img class="campaign-bg" src="assets/hero-bg-plate.jpg" alt="">
+
+        <!-- tee cutout: moves on scroll -->
+        <div class="artboard" aria-hidden="true">
+          <div class="tee-slot">
+            <img class="shirt-layer shirt-cream is-active" src="assets/tee-cream.png" alt="NO/SAINT Archive Tee — Bone">
+            <img class="shirt-layer shirt-black" src="assets/tee-black.png" alt="NO/SAINT Archive Tee — Black">
+          </div>
+        </div>
+
+        <div class="colorway-bar" role="group" aria-label="Select T-shirt colorway">
+          <span class="eyebrow">COLORWAY</span>
+          <button type="button" class="swatch-btn is-active" data-colorway="cream" aria-pressed="true">
+            <span class="swatch-dot swatch-cream"></span>BONE
+          </button>
+          <button type="button" class="swatch-btn" data-colorway="black" aria-pressed="false">
+            <span class="swatch-dot swatch-black"></span>BLACK
+          </button>
+        </div>
+
+        <!-- hero text: moves up + fades on scroll -->
+        <div class="scroll-copy" aria-hidden="false">
+          <span class="eyebrow">NO/SAINT · COLLECTION 001</span>
+          <h2 class="copy-title">THE ARCHIVE TEE</h2>
+          <p class="copy-subtitle">A study in restraint.</p>
+        </div>
+
+        <div class="stage-index" aria-hidden="true">01 — 05</div>
+
+        <!-- details panel: starts below viewport, scrolls up over the pinned bg -->
+        <div class="details-panel" id="details" aria-label="The Archive Tee — details">
+          <div class="details-top">
+            <span class="eyebrow">NO/SAINT / 001</span>
+            <span class="eyebrow">THE ARCHIVE SERIES</span>
+          </div>
+          <div class="details-grid">
+            <div class="details-heading">
+              <p class="eyebrow">THE FIRST PIECE</p>
+              <h1>The Archive<br><em>Tee.</em></h1>
+            </div>
+            <div class="details-copy">
+              <p class="intro">An everyday form, considered differently. A classical study reworked as a contemporary print — composed with intention and made to be lived in.</p>
+              <div class="specs">
+                <div><span>FORM</span><strong>Oversized silhouette</strong></div>
+                <div><span>FABRIC</span><strong>Heavyweight cotton</strong></div>
+                <div><span>GRAPHIC</span><strong>Archive sculpture study</strong></div>
+              </div>
+              <a class="back-link" href="javascript:window.scrollTo({top:0,behavior:'smooth'})">BACK TO THE PIECE <span>&#8599;</span></a>
+            </div>
+          </div>
+          <footer><span>NO/SAINT</span><span>EST. 2024 · LONDON, UK</span></footer>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/hero.js"></script>
+</body>
+</html>
