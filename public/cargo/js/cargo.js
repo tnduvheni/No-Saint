@@ -3,8 +3,8 @@
   const colourBtns = document.querySelectorAll('.colour-btn');
   const heroImg    = document.querySelector('.hero-img');
   const imgMap = {
-    black: 'assets/hero.png',
-    bone:  'assets/lookbook.png',
+    black: 'assets/editorial.jpeg',
+    bone:  'assets/both-colourways.jpeg',
   };
   colourBtns.forEach(btn => {
     btn.addEventListener('click', () => {
