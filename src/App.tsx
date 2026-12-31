@@ -60,6 +60,7 @@ async function api(action: string, args: Record<string, unknown>) {
 
 /* ---------- motion helpers ---------- */
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const compactViewport = () => typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches;
 const heroArtworkMarkup = HERO_ARTWORK.replaceAll("assets/campaign-reference.webp", campaignReference);
 gsap.registerPlugin(ScrollTrigger);
 
@@ -88,13 +89,12 @@ function Chars({ text, delay = 0, className = "" }: { text: string; delay?: numb
   );
 }
 
-const Sticker = ({ children, className = "", rotate = -4 }: { children: React.ReactNode; className?: string; rotate?: number }) => (
-  <span className={`inline-block rounded-full bg-[var(--blue)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white shadow-[3px_3px_0_var(--ink)] ${className}`}
-    style={{ transform: `rotate(${rotate}deg)` }}>{children}</span>
+const Sticker = ({ children, className = "" }: { children: React.ReactNode; className?: string; rotate?: number }) => (
+  <span className={`collection-note ${className}`}>{children}</span>
 );
 
-const Hand = ({ children, className = "", rotate = -4 }: { children: React.ReactNode; className?: string; rotate?: number }) => (
-  <span className={`font-hand text-[var(--blue)] ${className}`} style={{ display: "inline-block", transform: `rotate(${rotate}deg)` }}>{children}</span>
+const Hand = ({ children, className = "" }: { children: React.ReactNode; className?: string; rotate?: number }) => (
+  <span className={`editorial-note ${className}`}>{children}</span>
 );
 
 const MOTION_MAP: [string, string, string, string, string][] = [
@@ -160,7 +160,7 @@ export default function App() {
     const section = heroRef.current;
     const wordLines = section.querySelectorAll<SVGElement>(".headline-top, .headline-bottom");
     const labels = section.querySelectorAll<HTMLElement>(".hero-caption, .explore, .hero-signature");
-    if (reduced()) {
+    if (reduced() || compactViewport()) {
       gsap.set(labels, { clearProps: "all" });
       return;
     }
@@ -208,7 +208,7 @@ export default function App() {
         }
       };
 
-      if (reduced()) {
+      if (reduced() || compactViewport()) {
         applyManifesto(1);
       } else {
         applyManifesto(0);
@@ -240,7 +240,7 @@ export default function App() {
         }
       };
 
-      if (reduced()) {
+      if (reduced() || compactViewport()) {
         applyThread(1);
       } else {
         applyThread(0);
@@ -282,7 +282,7 @@ export default function App() {
 
   /* palette-shifting chapters + adaptive frosted glass nav */
   useEffect(() => {
-    if (loading) return;
+    if (loading || compactViewport()) return;
     const triggers: ScrollTrigger[] = [];
     CHAPTER_PALETTES.forEach((chapter) => {
       const el = document.getElementById(chapter.id);
@@ -523,7 +523,6 @@ export default function App() {
         {/* ── THE FIVE — single dark spread combining Look + Detail + Anatomy ── */}
         <GarmentLoupe
           products={PRODUCTS}
-          ready={!loading}
           inBagIds={new Set(bag.map((i) => i.productId))}
           onOpenProduct={(p) => openProduct(p)}
           onOpenBag={openBag}

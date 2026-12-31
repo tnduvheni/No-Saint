@@ -53,7 +53,7 @@ export function PageThreadSpine({ ready }: { ready: boolean }) {
   const dotRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || window.matchMedia("(max-width: 700px)").matches) return;
     const mainEl = document.querySelector("main");
     const svg = svgRef.current;
     const guide = guideRef.current;
@@ -182,89 +182,26 @@ export function PageThreadSpine({ ready }: { ready: boolean }) {
  * ────────────────────────────────────────────────────────────────────────── */
 export function GarmentLoupe({
   products,
-  ready,
   inBagIds,
   onOpenProduct,
   onOpenBag,
 }: {
   products: ScrollyProduct[];
-  ready: boolean;
   inBagIds: Set<string>;
   onOpenProduct: (p: ScrollyProduct) => void;
   onOpenBag: () => void;
 }) {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const loupeRef = useRef<HTMLDivElement | null>(null);
-  const barRef = useRef<HTMLDivElement | null>(null);
-  const macroRefs = useRef<(HTMLImageElement | null)[]>([]);
   const [activeIdx, setActiveIdx] = useState(0);
-  const lastIdxRef = useRef(0);
-
-  useEffect(() => {
-    const count = products.length;
-
-    const apply = (pRaw: number) => {
-      const p = Math.max(0, Math.min(1, pRaw));
-      const idx = Math.min(count - 1, Math.floor(p * count));
-      const localT = Math.min(1, Math.max(0, p * count - idx));
-
-      if (idx !== lastIdxRef.current) {
-        lastIdxRef.current = idx;
-        setActiveIdx(idx);
-      }
-
-      if (loupeRef.current) {
-        const s = 0.94 + Math.sin(localT * Math.PI) * 0.14;
-        loupeRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${s})`;
-      }
-
-      if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${p})`;
-      }
-
-      const activeMacro = macroRefs.current[idx];
-      if (activeMacro) {
-        activeMacro.style.transform = `scale(${1.02 + localT * 0.1})`;
-      }
-    };
-
-    if (!ready || !sectionRef.current || prefersReducedMotion()) return;
-
-    apply(0);
-    const el = sectionRef.current;
-    const st = ScrollTrigger.create({
-      trigger: el,
-      start: "top top",
-      end: "bottom bottom",
-      scrub: true,
-      onUpdate: (self) => apply(self.progress),
-    });
-
-    return () => st.kill();
-  }, [ready, products.length]);
 
   const active = products[activeIdx];
   const isInBag = inBagIds.has(active.id);
   const focus = ANATOMY_FOCUS[active.id] ?? { x: 50, y: 45, callout: active.detail, spec: active.fit };
 
-  const jumpToPiece = (idx: number) => {
-    const el = sectionRef.current;
-    if (!el || prefersReducedMotion()) {
-      lastIdxRef.current = idx;
-      setActiveIdx(idx);
-      return;
-    }
-    const rect = el.getBoundingClientRect();
-    const top = window.scrollY + rect.top;
-    const travel = Math.max(1, el.offsetHeight - window.innerHeight);
-    const targetY = top + ((idx + 0.45) / products.length) * travel;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  };
+  const jumpToPiece = (idx: number) => setActiveIdx(idx);
 
   return (
     <section
       id="anatomy"
-      ref={sectionRef}
       className="anatomy-section relative text-[var(--paper)]"
       aria-label="The five — look and detail spread"
     >
@@ -318,7 +255,6 @@ export function GarmentLoupe({
               ))}
 
               <div
-                ref={loupeRef}
                 className="pointer-events-none absolute h-20 w-20 rounded-full border-2 border-[var(--paper)] bg-[#181610]/15 transition-[left,top] duration-300 ease-out sm:h-32 sm:w-32"
                 style={{
                   left: `${focus.x}%`,
@@ -343,7 +279,6 @@ export function GarmentLoupe({
                 return (
                   <img
                     key={p.id}
-                    ref={(el) => { macroRefs.current[idx] = el; }}
                     src={p.detailImg}
                     alt={`${p.name} — ${p.detail}`}
                     className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
@@ -397,12 +332,11 @@ export function GarmentLoupe({
               {active.story}
             </p>
 
-            {/* Overall 01 → 05 scroll track */}
+            {/* Collection position */}
             <div className="mt-3 h-[2px] w-full overflow-hidden bg-[#f1ede3]/20 sm:mt-6">
               <div
-                ref={barRef}
                 className="h-full origin-left bg-[var(--blue)]"
-                style={{ transform: "scaleX(0)", willChange: "transform" }}
+                style={{ transform: `scaleX(${(activeIdx + 1) / products.length})` }}
               />
             </div>
 
